@@ -141,8 +141,8 @@ html, body {
 }
 
 .avatar-img {
-  width: 68px;
-  height: 68px;
+  width: 66px;
+  height: 66px;
   border-radius: 50%;
   object-fit: cover;
   border: 4px solid #fff;
@@ -225,12 +225,12 @@ html, body {
   background: linear-gradient(135deg, #0284c7, #229ed9);
 }
 
-/* Search & Filters */
+/* Search & Scalable Grid Filters */
 .controls-card {
-  padding: 12px;
+  padding: 13px;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 10px;
 }
 
 .search-wrap {
@@ -264,67 +264,125 @@ html, body {
   pointer-events: none;
 }
 
-.filter-label {
-  font-size: 11.5px;
-  color: var(--muted);
-  margin: 0 2px -4px;
-}
-
-.grade-row, .filter-row {
+.filter-header {
   display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  padding-bottom: 2px;
-  scrollbar-width: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
 }
-.grade-row::-webkit-scrollbar, .filter-row::-webkit-scrollbar { display: none; }
 
-.grade-btn {
-  flex: 0 0 auto;
-  border: 2px solid #e2e8f0;
+.filter-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary-dark);
+  margin: 0;
+}
+
+.all-grades-btn {
+  border: 2px solid #cbd5e1;
   background: #f8fafc;
   color: var(--muted);
-  border-radius: 12px;
-  padding: 7px 11px;
+  border-radius: 999px;
+  padding: 4px 11px;
   font-family: inherit;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   cursor: pointer;
-  white-space: nowrap;
   transition: all 0.15s ease;
 }
 
-.grade-btn.active {
-  background: var(--emerald);
-  border-color: var(--emerald);
-  color: #fff;
-  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.24);
-}
-
-.filter-btn {
-  flex: 1;
-  min-width: fit-content;
-  border: 2px solid #e2e8f0;
-  background: #f8fafc;
-  color: var(--muted);
-  border-radius: 12px;
-  padding: 7px 10px;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.15s ease;
-}
-
-.filter-btn.active {
+.all-grades-btn.active {
   background: var(--primary);
   border-color: var(--primary);
   color: #fff;
-  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
 }
 
-/* Game List */
+/* Fixed 3x2 Grade Grid (Zero horizontal scroll, all 6 grades always visible) */
+.grade-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+}
+
+.grade-tile {
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 8px 6px;
+  font-family: inherit;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.grade-tile:active { transform: scale(0.96); }
+
+.grade-tile .g-name {
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.grade-tile .g-count {
+  font-size: 10.5px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: var(--muted);
+}
+
+.grade-tile.has-games .g-count {
+  background: var(--emerald-soft);
+  color: #065f46;
+}
+
+.grade-tile.active {
+  background: var(--emerald);
+  border-color: var(--emerald);
+  color: #fff;
+  box-shadow: 0 5px 14px rgba(5, 150, 105, 0.26);
+}
+
+.grade-tile.active .g-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: #fff;
+}
+
+/* Multi-line Wrapping Subject Chips (Scales to unlimited subjects) */
+.subject-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.subject-chip {
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.subject-chip.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.24);
+}
+
+/* Section Head */
 .section-head {
   display: flex;
   align-items: center;
@@ -335,61 +393,109 @@ html, body {
   color: var(--primary-dark);
 }
 
-.games-list {
+/* Book-Grouped Accordions */
+.books-stack {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-}
-
-.game-card {
-  background: #fff;
-  border-radius: 20px;
-  padding: 14px;
-  box-shadow: var(--shadow);
-  border: 2px solid rgba(15, 23, 42, 0.06);
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  transition: transform 0.15s ease;
-}
-
-.game-card.live-card {
-  border-color: rgba(79, 70, 229, 0.22);
-}
-
-.game-card.new-card {
-  border-color: rgba(5, 150, 105, 0.38);
-  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
-}
-
-.game-card.soon-card {
-  opacity: 0.86;
-  background: rgba(255, 255, 255, 0.85);
-}
-
-.game-top {
-  display: flex;
-  align-items: flex-start;
   gap: 12px;
 }
 
-.game-icon {
-  width: 54px;
-  height: 54px;
-  border-radius: 16px;
+.book-group {
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 22px;
+  border: 2px solid rgba(79, 70, 229, 0.14);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.book-group.sci-group {
+  border-color: rgba(5, 150, 105, 0.24);
+}
+
+.book-header {
+  width: 100%;
+  border: none;
+  background: linear-gradient(90deg, #f8fafc, #ffffff);
+  padding: 13px 14px;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  text-align: right;
+}
+
+.book-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.book-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 26px;
-  flex-shrink: 0;
+  font-size: 20px;
   color: #fff;
+  flex-shrink: 0;
 }
 
-.game-meta {
-  flex: 1;
+.book-title-wrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
+}
+
+.book-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.book-meta {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.book-arrow {
+  font-size: 14px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+
+.book-group.open .book-arrow {
+  transform: rotate(180deg);
+}
+
+.book-body {
+  display: none;
+  padding: 0 12px 12px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.book-group.open .book-body {
+  display: flex;
+}
+
+/* Individual Game Card inside Book Group */
+.game-item {
+  background: #ffffff;
+  border-radius: 17px;
+  padding: 12px;
+  border: 1.5px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.game-item.is-new {
+  border-color: #86efac;
+  background: linear-gradient(180deg, #ffffff 0%, #f0fdf4 100%);
 }
 
 .game-badges {
@@ -406,24 +512,21 @@ html, body {
   border-radius: 999px;
 }
 
-.badge.grade-tag { background: var(--purple-soft); color: var(--purple); }
-.badge.subj-sci { background: var(--emerald-soft); color: #065f46; }
-.badge.subj-math { background: #eef2ff; color: var(--primary-dark); }
+.badge.ch { background: #eef2ff; color: var(--primary-dark); }
+.badge.ch-sci { background: var(--emerald-soft); color: #065f46; }
 .badge.pg { background: #f1f5f9; color: var(--muted); }
-.badge.ready { background: var(--emerald-soft); color: #065f46; }
 .badge.new-tag { background: var(--rose-soft); color: var(--rose); }
-.badge.soon { background: var(--amber-soft); color: #92400e; }
 
 .game-title {
   margin: 0;
-  font-size: 15.5px;
+  font-size: 15px;
   color: var(--ink);
   line-height: 1.4;
 }
 
 .game-desc {
   margin: 0;
-  font-size: 12.2px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.65;
 }
@@ -437,8 +540,8 @@ html, body {
   flex: 1;
   text-decoration: none;
   border: none;
-  border-radius: 14px;
-  padding: 11px 14px;
+  border-radius: 13px;
+  padding: 10px 12px;
   background: linear-gradient(135deg, #4f46e5, #7c3aed);
   color: #fff;
   font-family: inherit;
@@ -446,7 +549,7 @@ html, body {
   font-weight: 800;
   text-align: center;
   cursor: pointer;
-  box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+  box-shadow: 0 5px 14px rgba(79, 70, 229, 0.22);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -456,7 +559,7 @@ html, body {
 
 .btn-play.sci {
   background: linear-gradient(135deg, #059669, #16a34a);
-  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.25);
+  box-shadow: 0 5px 14px rgba(5, 150, 105, 0.24);
 }
 
 .btn-play:active { transform: scale(0.97); }
@@ -465,8 +568,8 @@ html, body {
   border: 2px solid #cbd5e1;
   background: #f8fafc;
   color: var(--ink);
-  border-radius: 14px;
-  padding: 10px 12px;
+  border-radius: 13px;
+  padding: 9px 11px;
   font-family: inherit;
   font-size: 12px;
   font-weight: 700;
@@ -477,17 +580,19 @@ html, body {
 
 .btn-copy:active { transform: scale(0.95); background: #eef2ff; border-color: var(--primary); }
 
-.btn-soon {
-  width: 100%;
-  border: 2px dashed #cbd5e1;
-  background: #f8fafc;
+/* Empty / Coming Soon Grade Card */
+.empty-state {
+  text-align: center;
+  padding: 22px 14px;
   color: var(--muted);
-  border-radius: 14px;
-  padding: 9px 12px;
-  font-family: inherit;
-  font-size: 12.5px;
-  font-weight: 700;
-  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.empty-state strong {
+  color: var(--primary-dark);
+  display: block;
+  font-size: 14.5px;
+  margin-bottom: 4px;
 }
 
 /* Guide Accordion */
@@ -557,14 +662,6 @@ html, body {
   padding: 2px;
 }
 
-.empty-state {
-  text-align: center;
-  padding: 22px 12px;
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.75;
-}
-
 /* Toast */
 .toast {
   position: fixed;
@@ -613,12 +710,12 @@ html, body {
     </div>
 
     <h1 class="hero-title">بازی‌های تعاملی کتاب درسی تیچلی</h1>
-    <p class="hero-sub">مجموعه بازی‌های آموزشی موبایل‌محور برای پایه‌های اول تا ششم دبستان — آماده اجرا در کلاس، شاد و ایتا</p>
+    <p class="hero-sub">مجموعه بازی‌های آموزشی موبایل‌محور پایه‌های اول تا ششم دبستان — آماده اجرا در کلاس، شاد و ایتا</p>
 
     <div class="stats-row">
-      <span class="stat-pill live" id="liveCountBadge">🎮 ۳ بازی فعال</span>
+      <span class="stat-pill live" id="liveCountBadge">🎮 ۳ بازی آماده</span>
       <span class="stat-pill grade">🏫 پایه اول تا ششم</span>
-      <span class="stat-pill shad">📱 قابل اجرا در شاد و ایتا</span>
+      <span class="stat-pill shad">📱 بدون نیاز به نصب</span>
     </div>
 
     <div class="social-hero-row">
@@ -633,40 +730,33 @@ html, body {
     </div>
   </header>
 
-  <!-- Search & Grade/Subject Filters -->
+  <!-- Scalable Search + 3x2 Grade Grid + Wrapping Subject Chips -->
   <section class="card controls-card">
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" class="search-input" placeholder="جستجوی درس یا موضوع (مثلاً بکارید و ببینید، سه رقمی، ده‌تایی...)" />
+      <input type="text" id="searchInput" class="search-input" placeholder="جستجوی درس، فصل یا صفحه (مثلاً بکارید و ببینید، سه رقمی...)" />
     </div>
 
-    <p class="filter-label">انتخاب پایه تحصیلی:</p>
-    <div class="grade-row" id="gradeRow">
-      <button type="button" class="grade-btn active" data-grade="all">همه پایه‌ها</button>
-      <button type="button" class="grade-btn" data-grade="1">پایه اول</button>
-      <button type="button" class="grade-btn" data-grade="2">پایه دوم</button>
-      <button type="button" class="grade-btn" data-grade="3">پایه سوم 🆕</button>
-      <button type="button" class="grade-btn" data-grade="4">پایه چهارم</button>
-      <button type="button" class="grade-btn" data-grade="5">پایه پنجم</button>
-      <button type="button" class="grade-btn" data-grade="6">پایه ششم</button>
+    <div class="filter-header">
+      <p class="filter-label">۱. انتخاب پایه تحصیلی:</p>
+      <button type="button" class="all-grades-btn active" id="btnAllGrades">نمایش همه پایه‌ها</button>
     </div>
 
-    <div class="filter-row" id="filterRow">
-      <button type="button" class="filter-btn active" data-filter="all">همه درس‌ها</button>
-      <button type="button" class="filter-btn" data-filter="live">آماده بازی 🎮</button>
-      <button type="button" class="filter-btn" data-filter="sci">علوم 🌱</button>
-      <button type="button" class="filter-btn" data-filter="math">ریاضی 🔢</button>
-      <button type="button" class="filter-btn" data-filter="soon">به‌زودی ⏳</button>
+    <div class="grade-grid" id="gradeGrid"></div>
+
+    <div class="filter-header" id="subjectHeader">
+      <p class="filter-label">۲. فیلتر کتاب / درس:</p>
     </div>
+    <div class="subject-wrap" id="subjectWrap"></div>
   </section>
 
-  <!-- Games List -->
+  <!-- Book-Grouped Games List (Only Live Games, Zero Soon Clutter) -->
   <div class="section-head">
-    <span id="listTitle">📚 فهرست بازی‌های تعاملی تیچلی</span>
+    <span id="listTitle">📚 بازی‌های آماده به تفکیک کتاب</span>
     <span id="shownCount" style="font-size:12px; color:var(--muted);"></span>
   </div>
 
-  <main id="gamesList" class="games-list"></main>
+  <main id="booksStack" class="books-stack"></main>
 
   <!-- Teacher Guide -->
   <section class="card">
@@ -700,169 +790,66 @@ html, body {
 (function () {
   const BASE_URL = 'https://games.teachlyai.ir/';
 
+  const GRADES = [
+    { id: '1', label: 'پایه اول' },
+    { id: '2', label: 'پایه دوم' },
+    { id: '3', label: 'پایه سوم' },
+    { id: '4', label: 'پایه چهارم' },
+    { id: '5', label: 'پایه پنجم' },
+    { id: '6', label: 'پایه ششم' }
+  ];
+
+  const SUBJECT_META = {
+    sci:  { label: 'علوم تجربی', icon: '🌱', gradient: 'linear-gradient(135deg, #059669, #16a34a)' },
+    math: { label: 'ریاضی',      icon: '🔢', gradient: 'linear-gradient(135deg, #4f46e5, #7c3aed)' },
+    fa:   { label: 'فارسی',      icon: '📖', gradient: 'linear-gradient(135deg, #d97706, #f59e0b)' },
+    soc:  { label: 'مطالعات اجتماعی', icon: '🌍', gradient: 'linear-gradient(135deg, #0284c7, #0ea5e9)' },
+    hed:  { label: 'هدیه‌های آسمان', icon: '🌟', gradient: 'linear-gradient(135deg, #0d9488, #14b8a6)' }
+  };
+
+  // فقط بازی‌های آماده اینجا اضافه می‌شوند — با بزرگ شدن لیست، خودکار بر اساس پایه و کتاب دسته‌بندی می‌شود
   const GAMES = [
     {
       id: 'g3-sci-l11',
       grade: '3',
-      gradeLabel: 'پایه سوم',
       subject: 'sci',
-      subjectLabel: 'علوم تجربی',
       chapter: 'درس ۱۱',
       pages: 'صفحات ۹۳ تا ۱۰۲',
       title: 'بکارید و ببینید (دانه، ریشه، برگ و گلبرگ)',
       desc: 'آزمایشگاه کاشت لوبیا و گندم، ریشه راست و افشان، برگ پهن و باریک و سوزنی، کالبدشکافی دانه تک‌لپه و دولپه + کارآگاه گلبرگ‌ها (۵ مرحله با گویندگی فارسی).',
-      icon: '🌱',
-      gradient: 'linear-gradient(135deg, #059669, #16a34a)',
-      status: 'live',
       isNew: true,
       file: 'g3-sci-l11.html'
     },
     {
       id: 'math2-ch6',
       grade: '2',
-      gradeLabel: 'پایه دوم',
       subject: 'math',
-      subjectLabel: 'ریاضی',
       chapter: 'فصل ۶',
       pages: 'صفحات ۹۱ تا ۱۰۸',
       title: 'جمع و تفریق اعداد سه رقمی',
       desc: 'مقایسه سه رقمی‌ها، آزمایشگاه صدتایی، جمع با انتقال و تفریق با قرض در جدول ارزش مکانی + مسائل داستانی و مرور فصل.',
-      icon: '🚀',
-      gradient: 'linear-gradient(135deg, #4f46e5, #7c3aed)',
-      status: 'live',
       isNew: false,
       file: 'ch6.html'
     },
     {
       id: 'math2-ch1',
       grade: '2',
-      gradeLabel: 'پایه دوم',
       subject: 'math',
-      subjectLabel: 'ریاضی',
       chapter: 'فصل ۱',
       pages: 'صفحات ۵ تا ۷',
       title: 'دسته‌های ده‌تایی و یکی',
       desc: 'آزمایشگاه ده‌تایی و یکی، باغ گل‌ها، کارگاه کارت عدد، قطار عددها و صندوق گنج یکان و دهگان (۵ مرحله با گویندگی فارسی).',
-      icon: '🧩',
-      gradient: 'linear-gradient(135deg, #0d9488, #10b981)',
-      status: 'live',
       isNew: false,
       file: 'ch1.html'
-    },
-    {
-      id: 'math2-ch2',
-      grade: '2',
-      gradeLabel: 'پایه دوم',
-      subject: 'math',
-      subjectLabel: 'ریاضی',
-      chapter: 'فصل ۲',
-      pages: 'صفحات ۱۹ تا ۳۶',
-      title: 'جمع و تفریق اعداد دو رقمی',
-      desc: 'جمع و تفریق فرایندی و تکنیکی اعداد دو رقمی با آزمایشگاه تعاملی و جدول شگفت‌انگیز.',
-      icon: '➕',
-      gradient: 'linear-gradient(135deg, #0284c7, #38bdf8)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'math2-ch3',
-      grade: '2',
-      gradeLabel: 'پایه دوم',
-      subject: 'math',
-      subjectLabel: 'ریاضی',
-      chapter: 'فصل ۳',
-      pages: 'صفحات ۳۷ تا ۵۴',
-      title: 'اشکال هندسی',
-      desc: 'آشنایی با ضلع و گوشه، تقارن، خط‌کش و رسم شکل‌های هندسی با آزمایشگاه نقاشی.',
-      icon: '📐',
-      gradient: 'linear-gradient(135deg, #d97706, #fbbf24)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'g3-sci-soon',
-      grade: '3',
-      gradeLabel: 'پایه سوم',
-      subject: 'sci',
-      subjectLabel: 'علوم تجربی',
-      chapter: 'درس‌های بعدی',
-      pages: 'کتاب علوم سوم',
-      title: 'سایر درس‌های علوم تجربی سوم دبستان',
-      desc: 'بازی‌های تعاملی فصل‌های دیگر علوم سوم به‌زودی به این مجموعه اضافه می‌شوند.',
-      icon: '🔬',
-      gradient: 'linear-gradient(135deg, #10b981, #34d399)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'g1-soon',
-      grade: '1',
-      gradeLabel: 'پایه اول',
-      subject: 'math',
-      subjectLabel: 'ریاضی و علوم',
-      chapter: 'به‌زودی',
-      pages: 'کتاب‌های پایه اول',
-      title: 'بازی‌های تعاملی پایه اول دبستان',
-      desc: 'آموزش اعداد، الگوها، جمع و تفریق ساده و آزمایش‌های علوم اول با صدای کودکانه.',
-      icon: '🎨',
-      gradient: 'linear-gradient(135deg, #ec4899, #f472b6)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'g4-soon',
-      grade: '4',
-      gradeLabel: 'پایه چهارم',
-      subject: 'math',
-      subjectLabel: 'ریاضی و علوم',
-      chapter: 'به‌زودی',
-      pages: 'کتاب‌های پایه چهارم',
-      title: 'بازی‌های تعاملی پایه چهارم دبستان',
-      desc: 'کسرها، ضرب و تقسیم، زاویه‌ها و آزمایشگاه‌های علوم چهارم.',
-      icon: '🧭',
-      gradient: 'linear-gradient(135deg, #6366f1, #818cf8)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'g5-soon',
-      grade: '5',
-      gradeLabel: 'پایه پنجم',
-      subject: 'sci',
-      subjectLabel: 'ریاضی و علوم',
-      chapter: 'به‌زودی',
-      pages: 'کتاب‌های پایه پنجم',
-      title: 'بازی‌های تعاملی پایه پنجم دبستان',
-      desc: 'اعشار، درصد، مساحت و آزمایش‌های شگفت‌انگیز علوم پنجم.',
-      icon: '🧪',
-      gradient: 'linear-gradient(135deg, #f59e0b, #fbbf24)',
-      status: 'soon',
-      file: ''
-    },
-    {
-      id: 'g6-soon',
-      grade: '6',
-      gradeLabel: 'پایه ششم',
-      subject: 'math',
-      subjectLabel: 'ریاضی و علوم',
-      chapter: 'به‌زودی',
-      pages: 'کتاب‌های پایه ششم',
-      title: 'بازی‌های تعاملی پایه ششم دبستان',
-      desc: 'نسبت و تناسب، تقارن، انرژی و کارگاه‌های تعاملی ویژه ششم.',
-      icon: '🏆',
-      gradient: 'linear-gradient(135deg, #0ea5e9, #38bdf8)',
-      status: 'soon',
-      file: ''
     }
   ];
 
   const FA_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-  function toFa(v) {
-    return String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
-  }
+  const toFa = v => String(v).replace(/\d/g, d => FA_DIGITS[Number(d)]);
+  const gradeLabel = id => (GRADES.find(g => g.id === id) || {}).label || '';
 
   let activeGrade = 'all';
-  let activeFilter = 'all';
+  let activeSubject = 'all';
   let searchQuery = '';
   let toastTimer = null;
 
@@ -900,94 +887,160 @@ html, body {
     }
   }
 
-  function renderGames() {
-    const list = document.getElementById('gamesList');
-    const q = searchQuery.trim();
-    const filtered = GAMES.filter(g => {
-      if (activeGrade !== 'all' && g.grade !== activeGrade) return false;
-      if (activeFilter === 'live' && g.status !== 'live') return false;
-      if (activeFilter === 'soon' && g.status !== 'soon') return false;
-      if (activeFilter === 'sci' && g.subject !== 'sci') return false;
-      if (activeFilter === 'math' && g.subject !== 'math') return false;
-      if (!q) return true;
-      return (g.title + ' ' + g.chapter + ' ' + g.desc + ' ' + g.pages + ' ' + g.gradeLabel + ' ' + g.subjectLabel).includes(q);
-    });
+  function renderGradeGrid() {
+    const grid = document.getElementById('gradeGrid');
+    const allBtn = document.getElementById('btnAllGrades');
+    allBtn.classList.toggle('active', activeGrade === 'all');
 
-    const liveTotal = GAMES.filter(g => g.status === 'live').length;
-    document.getElementById('liveCountBadge').textContent = '🎮 ' + toFa(liveTotal) + ' بازی فعال';
-    document.getElementById('shownCount').textContent = toFa(filtered.length) + ' مورد';
-
-    if (filtered.length === 0) {
-      list.innerHTML = '<div class="card empty-state">بازی‌ای با این فیلتر پیدا نشد! روی «همه پایه‌ها» یا «همه درس‌ها» بزن.</div>';
-      return;
-    }
-
-    list.innerHTML = '';
-    filtered.forEach(g => {
-      const isLive = g.status === 'live';
-      const fullUrl = isLive ? BASE_URL + g.file : '';
-      const card = document.createElement('article');
-      card.className = 'game-card ' + (isLive ? (g.isNew ? 'live-card new-card' : 'live-card') : 'soon-card');
-
-      const subjClass = g.subject === 'sci' ? 'subj-sci' : 'subj-math';
-      const statusBadge = isLive
-        ? (g.isNew ? '<span class="badge new-tag">جدید ✨</span><span class="badge ready">آماده بازی</span>' : '<span class="badge ready">آماده بازی</span>')
-        : '<span class="badge soon">به‌زودی ⏳</span>';
-
-      card.innerHTML = `
-        <div class="game-top">
-          <div class="game-icon" style="background:${g.gradient}">${g.icon}</div>
-          <div class="game-meta">
-            <div class="game-badges">
-              <span class="badge grade-tag">${g.gradeLabel}</span>
-              <span class="badge ${subjClass}">${g.subjectLabel} • ${g.chapter}</span>
-              <span class="badge pg">${g.pages}</span>
-              ${statusBadge}
-            </div>
-            <h2 class="game-title">${g.title}</h2>
-            <p class="game-desc">${g.desc}</p>
-          </div>
-        </div>
-        <div class="game-actions">
-          ${isLive
-            ? `<a class="btn-play ${g.subject === 'sci' ? 'sci' : ''}" href="${g.file}">▶ شروع بازی</a>
-               <button type="button" class="btn-copy" data-url="${fullUrl}" data-title="${g.title}">🔗 کپی لینک</button>`
-            : `<button type="button" class="btn-soon" data-soon="${g.title}">⏳ به‌زودی در کانال @teachlyai منتشر می‌شود</button>`
-          }
-        </div>
-      `;
-      list.appendChild(card);
-    });
-
-    list.querySelectorAll('.btn-copy').forEach(btn => {
-      btn.addEventListener('click', () => copyLink(btn.dataset.url, btn.dataset.title));
-    });
-    list.querySelectorAll('.btn-soon').forEach(btn => {
-      btn.addEventListener('click', () => showToast('⏳ «' + btn.dataset.soon + '» به‌زودی اضافه می‌شود!'));
+    grid.innerHTML = '';
+    GRADES.forEach(gr => {
+      const count = GAMES.filter(g => g.grade === gr.id).length;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'grade-tile' + (count > 0 ? ' has-games' : '') + (activeGrade === gr.id ? ' active' : '');
+      btn.innerHTML = `<span class="g-name">${gr.label}</span>
+        <span class="g-count">${count > 0 ? toFa(count) + ' بازی' : 'به‌زودی'}</span>`;
+      btn.onclick = () => {
+        activeGrade = gr.id;
+        activeSubject = 'all';
+        renderAll();
+      };
+      grid.appendChild(btn);
     });
   }
 
+  function renderSubjects() {
+    const wrap = document.getElementById('subjectWrap');
+    const header = document.getElementById('subjectHeader');
+    const pool = activeGrade === 'all' ? GAMES : GAMES.filter(g => g.grade === activeGrade);
+    const subjects = Array.from(new Set(pool.map(g => g.subject)));
+
+    if (subjects.length === 0) {
+      header.style.display = 'none';
+      wrap.innerHTML = '';
+      return;
+    }
+    header.style.display = 'flex';
+    wrap.innerHTML = '';
+
+    const allChip = document.createElement('button');
+    allChip.type = 'button';
+    allChip.className = 'subject-chip' + (activeSubject === 'all' ? ' active' : '');
+    allChip.textContent = '📚 همه کتاب‌ها (' + toFa(pool.length) + ')';
+    allChip.onclick = () => { activeSubject = 'all'; renderAll(); };
+    wrap.appendChild(allChip);
+
+    subjects.forEach(s => {
+      const meta = SUBJECT_META[s] || { label: s, icon: '📘' };
+      const cnt = pool.filter(g => g.subject === s).length;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'subject-chip' + (activeSubject === s ? ' active' : '');
+      chip.textContent = `${meta.icon} ${meta.label} (${toFa(cnt)})`;
+      chip.onclick = () => { activeSubject = s; renderAll(); };
+      wrap.appendChild(chip);
+    });
+  }
+
+  function renderBooks() {
+    const stack = document.getElementById('booksStack');
+    const q = searchQuery.trim();
+    const filtered = GAMES.filter(g => {
+      if (activeGrade !== 'all' && g.grade !== activeGrade) return false;
+      if (activeSubject !== 'all' && g.subject !== activeSubject) return false;
+      if (!q) return true;
+      const sLabel = (SUBJECT_META[g.subject] || {}).label || '';
+      return (g.title + ' ' + g.chapter + ' ' + g.desc + ' ' + g.pages + ' ' + gradeLabel(g.grade) + ' ' + sLabel).includes(q);
+    });
+
+    document.getElementById('liveCountBadge').textContent = '🎮 ' + toFa(GAMES.length) + ' بازی آماده';
+    document.getElementById('shownCount').textContent = toFa(filtered.length) + ' بازی';
+
+    if (filtered.length === 0) {
+      if (activeGrade !== 'all' && !q) {
+        stack.innerHTML = `<div class="card empty-state">
+          <strong>⏳ بازی‌های ${gradeLabel(activeGrade)} در حال ساخت هستند!</strong>
+          به‌محض انتشار هر بازی جدید، در کانال تلگرام <strong>@teachlyai</strong> و پیج <strong>teachly.ir</strong> اطلاع‌رسانی می‌شود.
+        </div>`;
+      } else {
+        stack.innerHTML = '<div class="card empty-state"><strong>بازی‌ای با این عبارت پیدا نشد!</strong>عبارت دیگری جستجو کن یا روی «نمایش همه پایه‌ها» بزن.</div>';
+      }
+      return;
+    }
+
+    // Group by (grade + subject) book
+    const groups = new Map();
+    filtered.forEach(g => {
+      const key = g.grade + '_' + g.subject;
+      if (!groups.has(key)) groups.set(key, { grade: g.grade, subject: g.subject, items: [] });
+      groups.get(key).items.push(g);
+    });
+
+    stack.innerHTML = '';
+    groups.forEach(group => {
+      const meta = SUBJECT_META[group.subject] || { label: group.subject, icon: '📘', gradient: 'linear-gradient(135deg,#4f46e5,#7c3aed)' };
+      const section = document.createElement('section');
+      section.className = 'book-group open' + (group.subject === 'sci' ? ' sci-group' : '');
+
+      const itemsHtml = group.items.map(g => {
+        const fullUrl = BASE_URL + g.file;
+        const isSci = g.subject === 'sci';
+        return `
+          <article class="game-item ${g.isNew ? 'is-new' : ''}">
+            <div class="game-badges">
+              <span class="badge ${isSci ? 'ch-sci' : 'ch'}">${g.chapter}</span>
+              <span class="badge pg">${g.pages}</span>
+              ${g.isNew ? '<span class="badge new-tag">جدید ✨</span>' : ''}
+            </div>
+            <h3 class="game-title">${g.title}</h3>
+            <p class="game-desc">${g.desc}</p>
+            <div class="game-actions">
+              <a class="btn-play ${isSci ? 'sci' : ''}" href="${g.file}">▶ شروع بازی</a>
+              <button type="button" class="btn-copy" data-url="${fullUrl}" data-title="${g.title}">🔗 کپی لینک</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      section.innerHTML = `
+        <button type="button" class="book-header">
+          <div class="book-header-right">
+            <div class="book-icon" style="background:${meta.gradient}">${meta.icon}</div>
+            <div class="book-title-wrap">
+              <span class="book-title">${meta.label} — ${gradeLabel(group.grade)}</span>
+              <span class="book-meta">${toFa(group.items.length)} بازی تعاملی آماده</span>
+            </div>
+          </div>
+          <span class="book-arrow">▼</span>
+        </button>
+        <div class="book-body">${itemsHtml}</div>
+      `;
+
+      section.querySelector('.book-header').addEventListener('click', () => {
+        section.classList.toggle('open');
+      });
+      section.querySelectorAll('.btn-copy').forEach(btn => {
+        btn.addEventListener('click', () => copyLink(btn.dataset.url, btn.dataset.title));
+      });
+      stack.appendChild(section);
+    });
+  }
+
+  function renderAll() {
+    renderGradeGrid();
+    renderSubjects();
+    renderBooks();
+  }
+
+  document.getElementById('btnAllGrades').addEventListener('click', () => {
+    activeGrade = 'all';
+    activeSubject = 'all';
+    renderAll();
+  });
+
   document.getElementById('searchInput').addEventListener('input', e => {
     searchQuery = e.target.value;
-    renderGames();
-  });
-
-  document.querySelectorAll('.grade-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.grade-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeGrade = btn.dataset.grade;
-      renderGames();
-    });
-  });
-
-  document.querySelectorAll('.filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeFilter = btn.dataset.filter;
-      renderGames();
-    });
+    renderBooks();
   });
 
   document.getElementById('guideToggle').addEventListener('click', () => {
@@ -997,7 +1050,7 @@ html, body {
     arrow.textContent = open ? '⬆️' : '⬇️';
   });
 
-  renderGames();
+  renderAll();
 })();
 </script>
 </body>
